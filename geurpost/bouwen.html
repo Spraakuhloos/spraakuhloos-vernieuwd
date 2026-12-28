@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Bouw een geurmachine</title>
+<meta name="description" content="Bouw zelf een geurmachine voor Geurpost: boodschappenlijst, bedrading en de software in één klik." />
+<meta name="theme-color" content="#ECE535" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="stijl.css" />
+<link rel="stylesheet" href="machine.css" />
+<link rel="icon" type="image/png" href="iconen/icoon-192.png" />
+</head>
+<body class="geel">
+<header class="kop">
+  <a href="../index.html" class="kop__logo"><img src="logo.png" width="800" height="290" alt="Spraakuhloos" /></a>
+  <p class="kop__naam">Geurpost</p>
+  <p class="kop__status"><a href="index.html">Naar de app</a></p>
+</header>
+<main class="bouw">
+  <section>
+    <h1>Bouw een geurmachine</h1>
+    <p class="intro">Een telefoon kan geen geur maken. Deze machine wel: zes buizen met in elk een droge geur en een kleine ventilator. Komt er een bericht binnen, dan blaast hij de goede buizen aan. Geen vloeistof, geen verdamper, geen 3D-printer.</p>
+    <p>Reken op een middag werk en ongeveer 40 euro. Je hoeft niet te kunnen programmeren. Solderen helpt, maar met een breadboard gaat het zonder.</p>
+    <div class="tekening" tabindex="0" role="region" aria-label="Doorsnede van een buis, schuif opzij op een klein scherm"><svg viewBox="0 30 900 290" role="img" aria-label="Doorsnede van een geurbuis: ventilator achteraan, theefilter met vulling in het midden, klepje van folie aan de voorkant"><rect x="190" y="90" width="500" height="150" fill="#E6F8F8"/><rect x="190" y="78" width="500" height="14" fill="#fff" stroke="#0a0a0a" stroke-width="4"/><rect x="190" y="238" width="500" height="14" fill="#fff" stroke="#0a0a0a" stroke-width="4"/><rect x="140" y="70" width="50" height="190" rx="6" fill="#0a0a0a"/><path d="M165 165c-16-26-14-58 2-78c14 20 14 52-2 78zM165 165c16 26 14 58-2 78c-14-20-14-52 2-78z" fill="#fff"/><circle cx="165" cy="165" r="9" fill="#2CC3C7"/><g stroke="#1a9396" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M48 130h62m-14-12l14 12-14 12"/><path d="M48 200h62m-14-12l14 12-14 12"/><path d="M225 118h110m-14-12l14 12-14 12"/><path d="M225 212h110m-14-12l14 12-14 12"/><path d="M735 165h110m-14-12l14 12-14 12"/><path d="M735 215h80m-14-12l14 12-14 12"/></g><path d="M380 130c40-22 120-22 160 0c14 20 14 50 0 72c-40 20-120 20-160 0c-14-22-14-52 0-72z" fill="#fff" stroke="#0a0a0a" stroke-width="4" stroke-dasharray="3 8" stroke-linecap="round"/><ellipse cx="405" cy="150" rx="13" ry="9" fill="#4a2c1d" transform="rotate(-20 405 150)"/><ellipse cx="432" cy="140" rx="13" ry="9" fill="#4a2c1d" transform="rotate(-12 432 140)"/><ellipse cx="462" cy="136" rx="13" ry="9" fill="#4a2c1d" transform="rotate(-37 462 136)"/><ellipse cx="494" cy="142" rx="13" ry="9" fill="#4a2c1d" transform="rotate(42 494 142)"/><ellipse cx="520" cy="154" rx="13" ry="9" fill="#4a2c1d" transform="rotate(0 520 154)"/><ellipse cx="412" cy="178" rx="13" ry="9" fill="#4a2c1d" transform="rotate(11 412 178)"/><ellipse cx="440" cy="168" rx="13" ry="9" fill="#4a2c1d" transform="rotate(-31 440 168)"/><ellipse cx="470" cy="164" rx="13" ry="9" fill="#4a2c1d" transform="rotate(-39 470 164)"/><ellipse cx="500" cy="172" rx="13" ry="9" fill="#4a2c1d" transform="rotate(-42 500 172)"/><ellipse cx="522" cy="184" rx="13" ry="9" fill="#4a2c1d" transform="rotate(-48 522 184)"/><ellipse cx="428" cy="194" rx="13" ry="9" fill="#4a2c1d" transform="rotate(1 428 194)"/><ellipse cx="458" cy="192" rx="13" ry="9" fill="#4a2c1d" transform="rotate(20 458 192)"/><ellipse cx="488" cy="198" rx="13" ry="9" fill="#4a2c1d" transform="rotate(-13 488 198)"/><path d="M692 84L744 128" stroke="#ED2C54" stroke-width="8" stroke-linecap="round"/><path d="M692 84V236" stroke="#ED2C54" stroke-width="3" stroke-dasharray="4 9" stroke-linecap="round"/><text x="165" y="50" text-anchor="middle">ventilator</text><text x="460" y="50" text-anchor="middle">pvc-buis 40 mm, 10 cm lang</text><text x="708" y="50" text-anchor="middle">klepje van folie</text><text x="460" y="295" text-anchor="middle">theefilter met koffiebonen, losjes gevuld</text><text x="785" y="265" text-anchor="middle">hier ruik je</text></svg></div>
+  </section>
+
+  <section class="let">
+    <h2>Dit is versie 1</h2>
+    <p>De software is getest, maar er is nog geen echte machine naar deze tekening gebouwd. Maak er dus eerst één en test die, voordat je er meer maakt of hem op een evenement gebruikt.</p>
+  </section>
+
+  <section>
+    <h2>Boodschappenlijst</h2>
+    <ul class="lijstje"><li><b>1</b><span>ESP32-ontwikkelbord</span><span>€ 8</span><small>Zoek op “ESP32 DevKit” met WROOM-32. Niet de S2, S3 of C3: daar past deze software niet op.</small></li><li><b>6</b><span>Ventilator 5 volt, 40 × 40 × 10 mm</span><span>€ 15</span><small>Met twee draden, hooguit 0,15 ampère per stuk.</small></li><li><b>1</b><span>Driver-chip TBD62083APG</span><span>€ 2</span><small>Schakelt de ventilatoren. Een ULN2803A past ook, maar daarop draaien ze langzamer en starten sommige niet.</small></li><li><b>1</b><span>Grote drukknop</span><span>€ 3</span><small>Liefst een flinke, die je ook met je elleboog of vuist kunt indrukken.</small></li><li><b>1</b><span>Led met weerstand van 330 ohm</span><span>€ 1</span></li><li><b>1</b><span>Condensator 470 µF, 10 volt of meer</span><span>€ 1</span><small>Vangt de klap op als de ventilatoren starten.</small></li><li><b>1</b><span>Passieve piëzozoemer</span><span>€ 1</span><small>Mag je weglaten. Handig als je de lamp niet kunt zien.</small></li><li><b>1</b><span>Breadboard en draadjes</span><span>€ 6</span></li><li><b>60 cm</b><span>Pvc-afvoerbuis van 40 mm</span><span>€ 3</span><small>Van de bouwmarkt. Vaak zagen ze hem voor je op maat.</small></li><li><b>6</b><span>Papieren theefilters</span><span>€ 2</span></li><li><b>1</b><span>Stevige doos</span><span></span><small>Een wijnkist of schoenendoos, minstens 15 cm diep.</small></li><li><b>1</b><span>Usb-lader van 2 ampère en een kabel</span><span></span><small>Heb je waarschijnlijk al. Let op: de kabel moet ook data doorgeven, niet alleen laden.</small></li><li class="totaal"><b></b><span>Samen ongeveer</span><span>€ 42</span><small style="font-weight:400">Prijzen zijn een schatting en verschillen per winkel. De vullingen haal je bij de supermarkt.</small></li></ul>
+  </section>
+
+  <section>
+    <h2>In elkaar zetten</h2>
+    <ol class="stappen">
+      <li><h3>Zaag zes buizen</h3><p>Zes stukken van 10 centimeter. Schuur de randen glad. Maak in de voorkant van de doos zes gaten waar ze net in passen, twee rijen van drie.</p></li>
+      <li><h3>Plak de ventilatoren</h3><p>Op de achterkant van elke buis, zodat ze de buis in blazen. Op de zijkant van de meeste ventilatoren staat een pijltje met de blaasrichting. Dicht de kieren met lijm of tape.</p></li>
+      <li><h3>Maak de klepjes</h3><p>Knip zes rondjes van stevige folie, bijvoorbeeld een plastic insteekhoes. Plak ze alleen aan de bovenkant vast. De lucht duwt ze open; daarna vallen ze dicht en blijft de geur in de buis.</p></li>
+      <li><h3>Vul de theefilters</h3><p>Losjes, zodat er lucht langs kan. Vak 1 koffiebonen, 2 kaneelstokjes, 3 gedroogde sinaasappelschil, 4 lavendel, 5 cederhout, 6 muntblaadjes. Andere geuren kan ook; dat stel je later in de app in.</p></li>
+      <li><h3>Sluit de draden aan</h3><p>Volg de tekening hieronder. Doe dit zonder stroom.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Bedrading</h2>
+    <div class="tekening" tabindex="0" role="region" aria-label="Bedradingstekening, schuif opzij op een klein scherm"><svg viewBox="0 45 1000 645" role="img" aria-labelledby="bt bd"><title id="bt">Bedrading van de geurmachine</title><desc id="bd">De tabel hieronder beschrijft dezelfde aansluitingen in tekst.</desc><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M220 105H930V470H570" stroke="#ED2C54"/><path d="M220 400H330V470H430" stroke="#0a0a0a"/><path d="M220 150H430" stroke="#4a2c1d"/><path d="M570 150H815" stroke="#0a0a0a"/><path d="M850 150H930" stroke="#ED2C54"/><path d="M220 190H430" stroke="#a8481f"/><path d="M570 190H815" stroke="#0a0a0a"/><path d="M850 190H930" stroke="#ED2C54"/><path d="M220 230H430" stroke="#ff9330"/><path d="M570 230H815" stroke="#0a0a0a"/><path d="M850 230H930" stroke="#ED2C54"/><path d="M220 270H430" stroke="#b39df0"/><path d="M570 270H815" stroke="#0a0a0a"/><path d="M850 270H930" stroke="#ED2C54"/><path d="M220 310H430" stroke="#d3a468"/><path d="M570 310H815" stroke="#0a0a0a"/><path d="M850 310H930" stroke="#ED2C54"/><path d="M220 350H430" stroke="#93e6b8"/><path d="M570 350H815" stroke="#0a0a0a"/><path d="M850 350H930" stroke="#ED2C54"/><path d="M220 520H270M420 520H480" stroke="#0a0a0a"/><path d="M220 575H270M420 575H480" stroke="#0a0a0a"/><path d="M220 630H270M420 630H480" stroke="#0a0a0a"/></g><circle cx="930" cy="150" r="6" fill="#ED2C54"/><circle cx="930" cy="190" r="6" fill="#ED2C54"/><circle cx="930" cy="230" r="6" fill="#ED2C54"/><circle cx="930" cy="270" r="6" fill="#ED2C54"/><circle cx="930" cy="310" r="6" fill="#ED2C54"/><circle cx="930" cy="350" r="6" fill="#ED2C54"/><rect x="40" y="70" width="180" height="595" rx="14" fill="#0a0a0a"/><rect x="82" y="150" width="78" height="104" rx="5" fill="#c9c9c9"/><path d="M92 168h58M92 184h58M92 200h40" stroke="#777" stroke-width="4"/><text x="60" y="110" fill="#fff" style="fill:#fff;font-size:19px">ESP32</text><circle cx="220" cy="105" r="8" fill="#ECE535" stroke="#0a0a0a" stroke-width="3"/><text x="205" y="110" text-anchor="end" style="fill:#fff">5V</text><circle cx="220" cy="150" r="8" fill="#ECE535" stroke="#0a0a0a" stroke-width="3"/><text x="205" y="155" text-anchor="end" style="fill:#fff">23</text><circle cx="220" cy="190" r="8" fill="#ECE535" stroke="#0a0a0a" stroke-width="3"/><text x="205" y="195" text-anchor="end" style="fill:#fff">22</text><circle cx="220" cy="230" r="8" fill="#ECE535" stroke="#0a0a0a" stroke-width="3"/><text x="205" y="235" text-anchor="end" style="fill:#fff">21</text><circle cx="220" cy="270" r="8" fill="#ECE535" stroke="#0a0a0a" stroke-width="3"/><text x="205" y="275" text-anchor="end" style="fill:#fff">19</text><circle cx="220" cy="310" r="8" fill="#ECE535" stroke="#0a0a0a" stroke-width="3"/><text x="205" y="315" text-anchor="end" style="fill:#fff">18</text><circle cx="220" cy="350" r="8" fill="#ECE535" stroke="#0a0a0a" stroke-width="3"/><text x="205" y="355" text-anchor="end" style="fill:#fff">4</text><circle cx="220" cy="400" r="8" fill="#ECE535" stroke="#0a0a0a" stroke-width="3"/><text x="205" y="405" text-anchor="end" style="fill:#fff">GND</text><circle cx="220" cy="520" r="8" fill="#ECE535" stroke="#0a0a0a" stroke-width="3"/><text x="205" y="525" text-anchor="end" style="fill:#fff">27</text><circle cx="220" cy="575" r="8" fill="#ECE535" stroke="#0a0a0a" stroke-width="3"/><text x="205" y="580" text-anchor="end" style="fill:#fff">26</text><circle cx="220" cy="630" r="8" fill="#ECE535" stroke="#0a0a0a" stroke-width="3"/><text x="205" y="635" text-anchor="end" style="fill:#fff">25</text><rect x="430" y="125" width="140" height="372" rx="10" fill="#0a0a0a"/><path d="M485 125a15 15 0 0 0 30 0z" fill="#fff"/><text x="500" y="318" text-anchor="middle" transform="rotate(-90 500 318)" style="fill:#fff;font-size:19px">TBD62083A</text><g><rect x="420" y="143" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="442" y="155" style="fill:#fff">1</text><rect x="566" y="143" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="558" y="155" text-anchor="end" style="fill:#fff">18</text></g><g><rect x="420" y="183" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="442" y="195" style="fill:#fff">2</text><rect x="566" y="183" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="558" y="195" text-anchor="end" style="fill:#fff">17</text></g><g><rect x="420" y="223" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="442" y="235" style="fill:#fff">3</text><rect x="566" y="223" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="558" y="235" text-anchor="end" style="fill:#fff">16</text></g><g><rect x="420" y="263" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="442" y="275" style="fill:#fff">4</text><rect x="566" y="263" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="558" y="275" text-anchor="end" style="fill:#fff">15</text></g><g><rect x="420" y="303" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="442" y="315" style="fill:#fff">5</text><rect x="566" y="303" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="558" y="315" text-anchor="end" style="fill:#fff">14</text></g><g><rect x="420" y="343" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="442" y="355" style="fill:#fff">6</text><rect x="566" y="343" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="558" y="355" text-anchor="end" style="fill:#fff">13</text></g><g opacity=".45"><rect x="420" y="383" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="442" y="395" style="fill:#fff">7</text><rect x="566" y="383" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="558" y="395" text-anchor="end" style="fill:#fff">12</text></g><g opacity=".45"><rect x="420" y="423" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="442" y="435" style="fill:#fff">8</text><rect x="566" y="423" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="558" y="435" text-anchor="end" style="fill:#fff">11</text></g><g><rect x="420" y="463" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="442" y="475" style="fill:#fff">9</text><rect x="566" y="463" width="14" height="14" fill="#c9c9c9" stroke="#0a0a0a" stroke-width="2"/><text x="558" y="475" text-anchor="end" style="fill:#fff">10</text></g><circle cx="832" cy="150" r="17" fill="#4a2c1d" stroke="#0a0a0a" stroke-width="4"/><circle cx="832" cy="150" r="4" fill="#fff"/><rect x="668" y="137" width="58" height="25" fill="#fff"/><text x="697" y="156" text-anchor="middle">vak 1</text><circle cx="832" cy="190" r="17" fill="#a8481f" stroke="#0a0a0a" stroke-width="4"/><circle cx="832" cy="190" r="4" fill="#fff"/><rect x="668" y="177" width="58" height="25" fill="#fff"/><text x="697" y="196" text-anchor="middle">vak 2</text><circle cx="832" cy="230" r="17" fill="#ff9330" stroke="#0a0a0a" stroke-width="4"/><circle cx="832" cy="230" r="4" fill="#fff"/><rect x="668" y="217" width="58" height="25" fill="#fff"/><text x="697" y="236" text-anchor="middle">vak 3</text><circle cx="832" cy="270" r="17" fill="#b39df0" stroke="#0a0a0a" stroke-width="4"/><circle cx="832" cy="270" r="4" fill="#fff"/><rect x="668" y="257" width="58" height="25" fill="#fff"/><text x="697" y="276" text-anchor="middle">vak 4</text><circle cx="832" cy="310" r="17" fill="#d3a468" stroke="#0a0a0a" stroke-width="4"/><circle cx="832" cy="310" r="4" fill="#fff"/><rect x="668" y="297" width="58" height="25" fill="#fff"/><text x="697" y="316" text-anchor="middle">vak 5</text><circle cx="832" cy="350" r="17" fill="#93e6b8" stroke="#0a0a0a" stroke-width="4"/><circle cx="832" cy="350" r="4" fill="#fff"/><rect x="668" y="337" width="58" height="25" fill="#fff"/><text x="697" y="356" text-anchor="middle">vak 6</text><rect x="684" y="457" width="112" height="25" fill="#fff"/><text x="740" y="475" text-anchor="middle" class="dun">pin 10 naar 5V</text><rect x="560" y="92" width="190" height="25" fill="#fff"/><text x="655" y="110" text-anchor="middle" class="dun">rood: 5 volt naar alles</text><rect x="270" y="499" width="150" height="42" rx="21" fill="#fff" stroke="#0a0a0a" stroke-width="4"/><text x="345" y="525" text-anchor="middle">drukknop</text><text x="492" y="525">GND</text><rect x="270" y="554" width="150" height="42" rx="21" fill="#fff" stroke="#0a0a0a" stroke-width="4"/><text x="345" y="580" text-anchor="middle">led en 330 Ω</text><text x="492" y="580">GND</text><rect x="270" y="609" width="150" height="42" rx="21" fill="#fff" stroke="#0a0a0a" stroke-width="4"/><text x="345" y="635" text-anchor="middle">zoemer</text><text x="492" y="635">GND</text></svg></div>
+    <table class="pinnen">
+      <thead><tr><th scope="col">Van de ESP32</th><th scope="col">Naar</th></tr></thead>
+      <tbody>
+        <tr><td>Pin 23, 22, 21, 19, 18, 4</td><td>Pin 1 tot en met 6 van de chip, in die volgorde. Dat zijn vak 1 tot en met 6.</td></tr>
+        <tr><td>GND</td><td>Pin 9 van de chip</td></tr>
+        <tr><td>5V (soms VIN)</td><td>Pin 10 van de chip en de rode draad van alle ventilatoren</td></tr>
+        <tr><td>Pin 27</td><td>Drukknop, andere kant naar GND</td></tr>
+        <tr><td>Pin 26</td><td>Weerstand van 330 ohm, dan de lange poot van de led, korte poot naar GND</td></tr>
+        <tr><td>Pin 25</td><td>Zoemer, andere kant naar GND</td></tr>
+      </tbody>
+    </table>
+    <p>De zwarte draad van ventilator 1 tot en met 6 gaat naar pin 18, 17, 16, 15, 14 en 13 van de chip. De condensator zet je tussen 5V en GND, met de streep op het hulsje aan de kant van GND. Het nokje in de chip wijst naar pin 1.</p>
+  </section>
+
+  <section>
+    <h2>Software erop</h2>
+    <ol class="stappen">
+      <li><h3>Installeer vanuit je browser</h3><p>Sluit de ESP32 met usb aan op een computer en open deze pagina in Chrome of Edge. Kies in de lijst de poort met “CP210x”, “CH340” of “USB Serial”.</p>
+        <div class="rij"><esp-web-install-button manifest="installeer/manifest.json">
+          <button class="knop" slot="activate">Installeer op de machine</button>
+          <span slot="unsupported"><strong>Dit gaat alleen in Chrome of Edge op een computer.</strong></span>
+          <span slot="not-allowed"><strong>Dit gaat alleen via een beveiligde verbinding (https).</strong></span>
+        </esp-web-install-button></div></li>
+      <li><h3>Zet hem op je wifi</h3><p>De lamp knippert snel. Verbind je telefoon met het wifi-netwerk <strong>Geurpost</strong>, wachtwoord <strong>geurpost</strong>. Er opent een pagina waar je jouw wifi kiest. Gebeurt dat niet, ga dan naar 192.168.4.1.</p><p>Kopieer daar ook je sleutel.</p></li>
+      <li><h3>Koppel de app</h3><p>Verbind je telefoon weer met je gewone wifi. Open Geurpost, kies Machine en plak je sleutel. Test daarna elk vak met de testknop.</p>
+        <div class="rij"><a class="knop knop--licht" href="index.html">Open Geurpost</a></div></li>
+    </ol>
+  </section>
+
+  <section class="twee">
+    <h2>Lamp en knop</h2>
+    <ul class="lijstje" style="padding-left:1.2rem">
+      <li style="grid-template-columns:9.5rem minmax(0,1fr)"><strong>Knippert snel</strong><span>Het instelscherm staat open</span></li>
+      <li style="grid-template-columns:9.5rem minmax(0,1fr)"><strong>Kort flitsje</strong><span>Zoekt verbinding</span></li>
+      <li style="grid-template-columns:9.5rem minmax(0,1fr)"><strong>Gaat rustig op en neer</strong><span>Er wacht een geur</span></li>
+      <li style="grid-template-columns:9.5rem minmax(0,1fr)"><strong>Brandt</strong><span>Je ruikt nu</span></li>
+      <li style="grid-template-columns:9.5rem minmax(0,1fr)"><strong>Twee keer kort</strong><span>Kan nu niet: de machine rust, of de geur zit er niet in</span></li>
+    </ul>
+    <div style="display:grid;gap:.8rem">
+      <p><strong>Druk op de knop</strong> om de oudste geur te ruiken. Nog een keer drukken stopt hem meteen.</p>
+      <p><strong>Ander wifi-netwerk of nieuwe sleutel?</strong> Haal de stekker eruit, houd de knop ingedrukt en steek de stekker er weer in. Dan opent het instelscherm.</p>
+    </div>
+  </section>
+
+  <section class="let">
+    <h2>Veilig ruiken</h2>
+    <ul>
+      <li>Geur kan hoofdpijn, migraine, benauwdheid of een allergische reactie geven. Vraag het altijd eerst aan iedereen in de ruimte. In de app staat per vulling welke stoffen erin kunnen zitten.</li>
+      <li>Gebruik alleen droge vullingen. Geen parfum, geen etherische olie, geen spiritus: die druppelen, tasten kunststof aan en kunnen branden.</li>
+      <li>Heb je huisdieren? Zorg dat ze weg kunnen lopen. Vooral katten en vogels zijn gevoelig voor geurstoffen.</li>
+      <li>Ververs de vulling elke maand, en eerder als hij klam aanvoelt.</li>
+      <li>Haal de stekker eruit als je aan de draden zit.</li>
+    </ul>
+  </section>
+</main>
+<script type="module" src="vendor/esp-web-tools-10.5.2/install-button.js"></script>
+</body>
+</html>

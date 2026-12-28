@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Geurpost proberen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+:root { color-scheme: light; }
+body { background: #0a0a0a; color: #fff; font: 17px/1.5 Lato, system-ui, sans-serif; padding: 24px max(16px, 3vw) 40px; }
+header { max-width: 1500px; margin: 0 auto 20px; }
+h1 { font: 400 clamp(38px, 5vw, 56px)/1 'Bebas Neue', Impact, sans-serif; }
+header p { max-width: 62ch; margin-top: 8px; }
+main { max-width: 1500px; margin: 0 auto; display: grid; gap: 24px; grid-template-columns: minmax(0, 390px) minmax(0, 1fr) minmax(0, 390px); align-items: start; justify-content: center; }
+h2 { font: 400 26px/1.1 'Bebas Neue', Impact, sans-serif; margin-bottom: 8px; }
+iframe { display: block; width: 100%; height: 800px; border: 0; border-radius: 28px; background: #2CC3C7; }
+#m iframe { height: 520px; background: #ECE535; }
+nav { display: none; }
+@media (max-width: 1100px) {
+  nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 auto 14px; max-width: 560px; }
+  nav button { flex: 1; min-height: 46px; padding: 6px 12px; font: 700 16px Lato, sans-serif; color: #fff; background: none; border: 2px solid #fff; border-radius: 99px; cursor: pointer; }
+  nav button[aria-pressed=true] { background: #fff; color: #0a0a0a; }
+  nav button.nieuw::after { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #ECE535; margin-left: 8px; }
+  main { grid-template-columns: minmax(0, 560px); }
+  /* niet display:none: de vensters moeten blijven draaien */
+  main > section:not(.is-open) { position: absolute; left: -200vw; width: 390px; }
+  body { overflow-x: clip; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Van telefoon naar neus</h1>
+  <p>Samira stuurt Joris een geur. Druk bij Samira op versturen, daarna op de rode knop van de machine. Alles blijft in deze pagina, er gaat niets het internet op. Samira en Joris zijn verzonnen.</p>
+</header>
+<nav aria-label="Venster kiezen">
+  <button type="button" data-v="z" aria-pressed="true">Samira</button>
+  <button type="button" data-v="m" aria-pressed="false">Machine</button>
+  <button type="button" data-v="o" aria-pressed="false">Joris</button>
+</nav>
+<main>
+  <section id="z" class="is-open"><h2>De telefoon van Samira</h2><iframe name="geurpost-demo:zender" src="index.html" title="Geurpost op de telefoon van Samira"></iframe></section>
+  <section id="m"><h2>De geurmachine bij Joris</h2><iframe name="geurpost-demo:machine" src="proefmachine.html" title="De geurmachine van Joris"></iframe></section>
+  <section id="o"><h2>De telefoon van Joris</h2><iframe name="geurpost-demo:ontvanger" src="index.html" title="Geurpost op de telefoon van Joris"></iframe></section>
+</main>
+<script>
+{
+  /* Een piepkleine broker: onthoudt bewaarde berichten en geeft alles door */
+  const bewaard = new Map(), abos = [];
+  const past = (f, t) => { f = f.split('/'); t = t.split('/'); return f.length === t.length && f.every((d, i) => d === '+' || d === t[i]); };
+  const knop = (id) => document.querySelector(`[data-v=${id}]`);
+  addEventListener('message', (e) => {
+    const m = e.data;
+    if (!m || !m.geurpost) return;
+    const kader = [...document.querySelectorAll('iframe')].find((f) => f.contentWindow === e.source);
+    if (!kader) return;
+    const geef = (doel, topic, bytes) => doel.postMessage({ geurpost: 1, topic, bytes }, '*');
+    if (m.soort === 'abonneer') {
+      abos.push([e.source, m.filter]);
+      bewaard.forEach((bytes, topic) => past(m.filter, topic) && geef(e.source, topic, bytes));
+    } else if (m.soort === 'stuur') {
+      if (m.bewaren) m.bytes.length ? bewaard.set(m.topic, m.bytes) : bewaard.delete(m.topic);
+      new Set(abos.filter(([, f]) => past(f, m.topic)).map(([w]) => w)).forEach((w) => geef(w, m.topic, m.bytes));
+      if (m.topic.includes('/in/') && kader.parentElement.id === 'z' && !knop('m').matches('[aria-pressed=true]')) knop('m').classList.add('nieuw');
+      if (m.topic.includes('/bon/') && kader.parentElement.id === 'm') knop('o').classList.add('nieuw');
+    }
+  });
+  document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    b.classList.remove('nieuw');
+    document.querySelectorAll('main > section').forEach((s) => s.classList.toggle('is-open', s.id === b.dataset.v));
+  }));
+}
+</script>
+</body>
+</html>

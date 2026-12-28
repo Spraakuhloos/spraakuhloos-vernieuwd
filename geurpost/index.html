@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Geurpost van Spraakuhloos</title>
+<meta name="description" content="Stuur een geur naar iemand anders. Kies tot drie geuren, schrijf er iets bij en laat de geurmachine van de ontvanger het werk doen." />
+<meta name="theme-color" content="#2CC3C7" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="stijl.css" />
+<link rel="manifest" href="app.webmanifest" />
+<link rel="icon" type="image/png" href="iconen/icoon-192.png" />
+<link rel="apple-touch-icon" href="iconen/icoon-180.png" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="ballon-pad" d="M29 88.5 C45 91 72 91 88 86 C98.5 82 100 62 98.6 42 C97.6 22 96 9 87 5 C74 0.6 32 0 14 4.4 C3 7.4 1 22 0.8 42 C0.6 63 2 78 9 83.4 C12 85.6 15 86.6 18.4 87.3 C17.6 92 14 96.6 9.4 99.6 C17.4 98.6 24.6 94.6 29 88.5 Z" />
+    <path id="ballon-lijn" fill="#0a0a0a" fill-rule="evenodd" d="M29 88.5 C45 91 72 91 88 86 C98.5 82 100 62 98.6 42 C97.6 22 96 9 87 5 C74 0.6 32 0 14 4.4 C3 7.4 1 22 0.8 42 C0.6 63 2 78 9 83.4 C12 85.6 15 86.6 18.4 87.3 C17.6 92 14 96.6 9.4 99.6 C17.4 98.6 24.6 94.6 29 88.5 Z M28.4 86.6 C45 89.4 72 88.8 87.2 84 C96 80.6 98.2 62 97 42 C96 24 94.2 11 86 7.2 C74 2.6 32 1.6 15 6 C5.4 8.8 2.6 23 2.2 42 C1.9 62 3.4 76.4 10 81.4 C13 83.4 16.6 84.6 20.2 85.4 C20 89.6 18.4 93 15.6 96 C21 94 25.4 91 28.4 86.6 Z" />
+    <clipPath id="ballon-klem" clipPathUnits="objectBoundingBox"><use href="#ballon-pad" transform="scale(.01)" /></clipPath>
+  </defs>
+</svg>
+
+<header class="kop">
+  <a href="../index.html" class="kop__logo" id="thuis"><img src="logo.png" width="800" height="290" alt="Spraakuhloos" /></a>
+  <p class="kop__naam">Geurpost</p>
+  <p class="kop__status" id="status" role="status">Verbinden…</p>
+</header>
+
+<nav class="balk" aria-label="Onderdelen">
+  <button type="button" data-tab="maken" aria-current="page">Maken</button>
+  <button type="button" data-tab="postvak">Post <span class="teller" id="teller" hidden></span></button>
+  <button type="button" data-tab="machine">Machine</button>
+</nav>
+
+<main>
+  <!-- ===== MAKEN ===== -->
+  <section id="maken" class="tab" aria-labelledby="maken-titel">
+    <h1 id="maken-titel" class="sr">Stuur een geur</h1>
+
+    <div class="kaartkant">
+      <fieldset class="voor">
+        <legend>Voor wie?</legend>
+        <div class="rij" id="ontvangers"></div>
+      </fieldset>
+
+      <div class="ballon" id="ballon">
+        <div class="wolk" id="wolk" aria-hidden="true"></div>
+        <svg class="ballon__vorm" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#ballon-lijn"/></svg>
+        <div class="ballon__in">
+          <label class="sr" for="tekst">Jouw woorden bij de geur</label>
+          <textarea id="tekst" maxlength="1000" rows="4" placeholder="Schrijf er iets bij. Een regel, een herinnering, een gedicht."></textarea>
+          <label class="sr" for="van">Jouw naam</label>
+          <input id="van" maxlength="40" placeholder="jouw naam" autocomplete="given-name" />
+          <div class="puntjes" id="puntjes" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="verstuurbalk">
+        <button type="button" class="knop knop--groot" id="verstuur">Kies eerst een geur</button>
+      </div>
+    </div>
+
+    <div class="palet">
+      <fieldset>
+        <legend>Kies tot drie geuren <small>Tik nog een keer voor sterker.</small></legend>
+        <div class="tegels" id="tegels"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Of begin met een mengsel</legend>
+        <div class="rij" id="recepten"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Hoe lang?</legend>
+        <div class="rij" id="duren"></div>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- ===== POST ===== -->
+  <section id="postvak" class="tab" aria-labelledby="post-titel" hidden>
+    <h1 id="post-titel">Post</h1>
+    <div class="rij wissel" role="group" aria-label="Welke post">
+      <button type="button" class="chip" data-bak="ontvangen" aria-pressed="true">Ontvangen</button>
+      <button type="button" class="chip" data-bak="verstuurd" aria-pressed="false">Verstuurd</button>
+    </div>
+    <div id="brieven" class="brieven"></div>
+  </section>
+
+  <!-- ===== MACHINE ===== -->
+  <section id="machine" class="tab" aria-labelledby="machine-titel" hidden>
+    <h1 id="machine-titel">Machine</h1>
+    <div id="machinevak" class="machinevak"></div>
+  </section>
+</main>
+
+<!-- ===== DIALOGEN ===== -->
+<dialog id="kaart-dialoog" class="vol" aria-label="Geurkaart"></dialog>
+
+<dialog id="adres-dialoog" aria-labelledby="ad-titel">
+  <form method="dialog" id="adres-formulier">
+    <h2 id="ad-titel">Geuradres toevoegen</h2>
+    <p>Vraag de ander om het geuradres te delen. Het staat in hun app onder Machine.</p>
+    <label for="ad-code">Geuradres</label>
+    <input id="ad-code" placeholder="geur-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="ad-fout" />
+    <p class="fout" id="ad-fout" role="alert"></p>
+    <label for="ad-naam">Van wie is het?</label>
+    <input id="ad-naam" maxlength="40" autocomplete="off" />
+    <div class="rij">
+      <button class="knop" value="ok">Toevoegen</button>
+      <button class="knop knop--licht" value="nee" formnovalidate>Annuleren</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="deel-dialoog" aria-labelledby="deel-titel"></dialog>
+
+<p id="toast" class="toast" role="status" popover="manual"></p>
+
+<noscript><p class="toast is-zichtbaar">Geurpost heeft JavaScript nodig.</p></noscript>
+<script src="vendor/mqtt-5.18.1.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Proefmachine voor Geurpost</title>
+<meta name="description" content="Een geurmachine in je browser. Doet alles wat de echte doet, behalve ruiken." />
+<meta name="theme-color" content="#ECE535" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="stijl.css" />
+<link rel="stylesheet" href="machine.css" />
+<link rel="icon" type="image/png" href="iconen/icoon-192.png" />
+</head>
+<body class="geel">
+<main class="proef">
+  <header class="proef__kop">
+    <h1>Proefmachine</h1>
+    <p id="proefuitleg">Laat dit venster open. De app praat met deze machine alsof het een echte is.</p>
+  </header>
+
+  <figure class="toestel" id="toestel">
+    <svg viewBox="0 0 640 430" role="img" aria-label="Geurmachine met zes buizen, een lamp en een knop">
+      <path d="M36 408h572l18 14H18z" fill="#0a0a0a" opacity=".18" />
+      <rect x="24" y="24" width="592" height="386" rx="26" fill="#0a0a0a" />
+      <rect x="24" y="24" width="592" height="370" rx="26" fill="#fff" stroke="#0a0a0a" stroke-width="6" />
+      <g id="buizen"></g>
+      <path d="M476 52v314" stroke="#0a0a0a" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" />
+      <circle id="lamp" cx="546" cy="104" r="17" fill="#fff" stroke="#0a0a0a" stroke-width="5" />
+    </svg>
+    <button type="button" class="drukknop" id="knop"><span class="sr">Knop op de machine</span></button>
+  </figure>
+
+  <p class="proef__stand" id="stand" role="status">Machine start op…</p>
+
+  <section class="vlak" id="koppelvak">
+    <h2>Koppel hem aan de app</h2>
+    <p>Dit is de sleutel van deze proefmachine. Plak hem in Geurpost onder Machine, of koppel meteen op dit toestel.</p>
+    <p class="code" id="sleutel"></p>
+    <div class="rij">
+      <button type="button" class="knop" id="koppel">Koppel op dit toestel</button>
+      <button type="button" class="knop knop--licht" id="kopieer">Kopieer sleutel</button>
+    </div>
+  </section>
+  <p id="terug"><a href="index.html">Naar Geurpost</a> <a href="bouwen.html">Bouw een echte</a></p>
+</main>
+<p id="toast" class="toast" role="status" popover="manual"></p>
+<script src="vendor/mqtt-5.18.1.min.js"></script>
+<script type="module" src="proefmachine.js"></script>
+</body>
+</html>

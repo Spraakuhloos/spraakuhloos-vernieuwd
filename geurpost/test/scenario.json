@@ -1,0 +1,75 @@
+[
+  { "naam": "niets ruikt zonder knop, sterkte wordt puls",
+    "stappen": [
+      { "t": 0, "ontvang": { "id": "a1", "ts": 100, "duur": 10, "geuren": [["koffie", 2], ["munt", 1]] }, "nuSec": 200, "is": "nieuw" },
+      { "t": 5000, "tik": 0 },
+      { "t": 6000, "speel": "", "is": "speelt" },
+      { "t": 6000, "tik": 1 },
+      { "t": 7500, "tik": 1 },
+      { "t": 8000, "tik": 32 },
+      { "t": 9000, "tik": 1 },
+      { "t": 15999, "tik": 1 },
+      { "t": 16000, "tik": 0 },
+      { "t": 16000, "ontvang": { "id": "a1", "ts": 100, "duur": 10, "geuren": [["koffie", 2]] }, "nuSec": 200, "is": "dubbel" }
+    ] },
+  { "naam": "rustpauze na een bericht, ook na stoppen",
+    "stappen": [
+      { "t": 0, "ontvang": { "id": "a1", "ts": 1, "duur": 30, "geuren": [["koffie", 3]] }, "nuSec": 2, "is": "nieuw" },
+      { "t": 0, "ontvang": { "id": "a2", "ts": 2, "duur": 5, "geuren": [["kaneel", 3]] }, "nuSec": 2, "is": "nieuw" },
+      { "t": 1000, "speel": "a1", "is": "speelt" },
+      { "t": 2000, "speel": "a2", "is": "bezig" },
+      { "t": 3000, "stop": true },
+      { "t": 3000, "tik": 0 },
+      { "t": 4000, "speel": "a2", "is": "rust" },
+      { "t": 4000, "rust": 59000, "nodig": 5000 },
+      { "t": 62999, "speel": "a2", "is": "rust" },
+      { "t": 63000, "speel": "a2", "is": "speelt" }
+    ] },
+  { "naam": "geuren die niet in de machine zitten blijven weg",
+    "stappen": [
+      { "t": 0, "ontvang": { "id": "a1", "ts": 1, "duur": 5, "geuren": [["thee", 3], ["cederhout", 3], ["roos", 3]] }, "nuSec": 2, "is": "nieuw" },
+      { "t": 0, "ontvang": { "id": "a2", "ts": 2, "duur": 5, "geuren": [["thee", 3]] }, "nuSec": 2, "is": "nieuw" },
+      { "t": 100, "speel": "", "is": "speelt" },
+      { "t": 200, "tik": 16 },
+      { "t": 70000, "tik": 0 },
+      { "t": 70000, "speel": "a2", "is": "geengeur" },
+      { "t": 70000, "speel": "a2", "is": "onbekend" }
+    ] },
+  { "naam": "automatisch ruiken houdt zich aan de rust",
+    "instel": { "auto": true },
+    "stappen": [
+      { "t": 0, "ontvang": { "id": "a2", "ts": 5, "duur": 5, "geuren": [["munt", 3]] }, "nuSec": 5, "is": "nieuw" },
+      { "t": 0, "ontvang": { "id": "a1", "ts": 1, "duur": 5, "geuren": [["koffie", 3]] }, "nuSec": 5, "is": "nieuw" },
+      { "t": 0, "tik": 1 },
+      { "t": 5000, "tik": 0 },
+      { "t": 64999, "tik": 0 },
+      { "t": 65000, "tik": 32 }
+    ] },
+  { "naam": "na vijf lange berichten op rij is de voorraad op",
+    "stappen": [
+      { "t": 0, "vul": { "aantal": 6, "duur": 30, "geur": "koffie" } },
+      { "t": 0, "speelReeks": 5, "elke": 90000 },
+      { "t": 450000, "speel": "", "is": "rust" },
+      { "t": 450000, "rust": 300000, "nodig": 30000 },
+      { "t": 749999, "speel": "", "is": "rust" },
+      { "t": 750000, "speel": "", "is": "speelt" }
+    ] },
+  { "naam": "verlopen, ongeldig en volle wachtrij",
+    "stappen": [
+      { "t": 0, "ontvang": { "id": "a1", "ts": 1, "duur": 5, "geuren": [["koffie", 1]] }, "nuSec": 604802, "is": "verlopen" },
+      { "t": 0, "ontvang": { "id": "a1", "ts": 1, "duur": 5, "geuren": [] }, "nuSec": 1, "is": "ongeldig" },
+      { "t": 0, "vul": { "aantal": 8, "duur": 5, "geur": "munt" } },
+      { "t": 0, "ontvang": { "id": "b1", "ts": 1, "duur": 5, "geuren": [["koffie", 1]] }, "nuSec": 1, "is": "vol" }
+    ] },
+  { "naam": "een vak testen mag zonder rust",
+    "stappen": [
+      { "t": 0, "proef": "munt", "is": "speelt" },
+      { "t": 100, "tik": 32 },
+      { "t": 3000, "tik": 0 },
+      { "t": 3000, "proef": "koffie", "is": "speelt" },
+      { "t": 3100, "proef": "munt", "is": "bezig" },
+      { "t": 6000, "proef": "roos", "is": "bezig" },
+      { "t": 6000, "tik": 0 },
+      { "t": 6000, "proef": "roos", "is": "geengeur" }
+    ] }
+]
